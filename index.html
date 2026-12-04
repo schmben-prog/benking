@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#4D9FFF">
+<title>benking</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+<link rel="apple-touch-icon" href="icons/icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="benking">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="lock-screen" class="lock-screen hidden">
+  <div class="lock-inner">
+    <img src="icons/icon.svg" alt="benking" class="lock-logo">
+    <h1 class="wordmark">benking</h1>
+    <p class="lock-hint" id="lock-hint">PIN eingeben</p>
+    <div class="pin-dots" id="pin-dots">
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <div class="pin-pad" id="pin-pad">
+      <button data-digit="1">1</button><button data-digit="2">2</button><button data-digit="3">3</button>
+      <button data-digit="4">4</button><button data-digit="5">5</button><button data-digit="6">6</button>
+      <button data-digit="7">7</button><button data-digit="8">8</button><button data-digit="9">9</button>
+      <button data-digit="bio" id="pin-bio" class="hidden">&#128072;</button><button data-digit="0">0</button><button data-digit="del">&#9003;</button>
+    </div>
+    <p class="lock-error hidden" id="lock-error">Falsche PIN</p>
+  </div>
+</div>
+
+<div id="app" class="app hidden">
+  <header class="topbar">
+    <img src="icons/icon.svg" alt="" class="topbar-logo">
+    <span class="wordmark">benking</span>
+  </header>
+
+  <main class="content" id="content">
+
+    <section class="view hidden" id="view-overview">
+      <div class="card saldo-card">
+        <div class="saldo-label">Saldo gesamt</div>
+        <div class="saldo-value" id="ov-saldo">–</div>
+        <div class="saldo-month">
+          <span class="chip chip-income" id="ov-income">–</span>
+          <span class="chip chip-expense" id="ov-expense">–</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Letzte 6 Monate</div>
+        <div id="ov-minichart" class="minichart"></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Auffälligkeiten</div>
+        <div id="ov-anomalies" class="anomaly-list"></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Letzte Transaktionen</div>
+        <div id="ov-last" class="tx-list"></div>
+      </div>
+    </section>
+
+    <section class="view hidden" id="view-transactions">
+      <div class="toolbar">
+        <input type="search" id="tx-search" placeholder="Suche …" class="input">
+        <select id="tx-filter-category" class="input"></select>
+        <select id="tx-filter-period" class="input">
+          <option value="all">Alle Zeit</option>
+          <option value="month">Dieser Monat</option>
+          <option value="lastmonth">Letzter Monat</option>
+          <option value="year">Dieses Jahr</option>
+        </select>
+      </div>
+      <div id="tx-list" class="tx-groups"></div>
+    </section>
+
+    <section class="view hidden" id="view-categories">
+      <div class="card">
+        <div class="card-title">Ausgaben pro Kategorie</div>
+        <div id="cat-bars" class="cat-bars"></div>
+      </div>
+    </section>
+
+    <section class="view hidden" id="view-trends">
+      <div class="toolbar">
+        <select id="tr-period" class="input">
+          <option value="month">Monat</option>
+          <option value="quarter">Quartal</option>
+          <option value="year">Jahr</option>
+        </select>
+      </div>
+      <div class="card">
+        <div class="card-title">Einnahmen vs. Ausgaben</div>
+        <div id="tr-chart" class="chart"></div>
+        <div class="legend">
+          <span class="legend-item"><i class="dot dot-income"></i>Einnahmen</span>
+          <span class="legend-item"><i class="dot dot-expense"></i>Ausgaben</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Ausgaben nach Kategorie (aktuelles Jahr)</div>
+        <div id="tr-pie" class="pie-wrap"></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Kennzahlen</div>
+        <div id="tr-kpis" class="kpi-grid"></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Sparpotenzial</div>
+        <div id="tr-subscriptions" class="anomaly-list"></div>
+      </div>
+    </section>
+
+    <section class="view hidden" id="view-settings">
+      <div class="card">
+        <div class="card-title">Daten</div>
+        <button class="btn" id="btn-import">CSV / Excel importieren</button>
+        <input type="file" id="file-input" accept=".csv,.xlsx,.xls,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" class="hidden">
+        <button class="btn" id="btn-export-csv">Backup als CSV exportieren</button>
+        <button class="btn" id="btn-export-json">Backup als JSON exportieren</button>
+        <button class="btn btn-secondary" id="btn-dummy">Dummy-Daten laden (12 Monate)</button>
+        <button class="btn btn-danger" id="btn-wipe">Alle Daten löschen</button>
+      </div>
+      <div class="card">
+        <div class="card-title">Sicherheit</div>
+        <div class="setting-row">
+          <span>App-Sperre (PIN)</span>
+          <label class="switch"><input type="checkbox" id="toggle-lock"><span class="slider"></span></label>
+        </div>
+        <div id="pin-setup" class="hidden">
+          <input type="password" id="pin-new" maxlength="6" inputmode="numeric" pattern="[0-9]*" placeholder="Neue PIN (4–6 Stellen)" class="input">
+          <input type="password" id="pin-confirm" maxlength="6" inputmode="numeric" pattern="[0-9]*" placeholder="PIN bestätigen" class="input">
+          <button class="btn" id="btn-save-pin">PIN speichern</button>
+        </div>
+        <div class="setting-row" id="row-bio">
+          <span>Biometrisch entsperren</span>
+          <label class="switch"><input type="checkbox" id="toggle-bio"><span class="slider"></span></label>
+        </div>
+      </div>
+      <div class="card about">
+        <div class="card-title">Über benking</div>
+        <p>100 % lokal. Kein Server, kein Login, keine Cloud.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <nav class="tabbar" id="tabbar">
+    <button class="tab active" data-view="overview"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a2 2 0 0 1-2 2h-4v-6h-6v6H5a2 2 0 0 1-2-2z"/></svg><span>Übersicht</span></button>
+    <button class="tab" data-view="transactions"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" stroke-width="2.4" stroke-linecap="round" fill="none" stroke="currentColor"/></svg><span>Transaktionen</span></button>
+    <button class="tab" data-view="categories"><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7" stroke-width="2.6" stroke-linecap="round" fill="none" stroke="currentColor"/></svg><span>Kategorien</span></button>
+    <button class="tab" data-view="trends"><svg viewBox="0 0 24 24"><path d="M3 17l5-6 4 3 6-8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="currentColor"/></svg><span>Trends</span></button>
+    <button class="tab" data-view="settings"><svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm7-3a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.3 1a7 7 0 0 0-2-1.2L14 3h-4l-.6 2.7a7 7 0 0 0-2 1.2l-2.3-1-2 3.4 2 1.5a7 7 0 0 0 0 2.4l-2 1.5 2 3.4 2.3-1a7 7 0 0 0 2-1.2L10 21h4l.6-2.7a7 7 0 0 0 2-1.2l2.3 1 2-3.4-2-1.5c.06-.4.1-.8.1-1.2z"/></svg><span>Einstellungen</span></button>
+  </nav>
+</div>
+
+<div id="modal" class="modal hidden">
+  <div class="modal-card">
+    <div class="modal-head">
+      <span class="modal-title" id="modal-title">Transaktion</span>
+      <button class="modal-close" id="modal-close">&#10005;</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="js/core.js"></script>
+<script src="js/xlsx.js"></script>
+<script src="js/db.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/lock.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "name": "benking – persönliche Finanzen",
+  "short_name": "benking",
+  "description": "100 % lokale Finance-App: Import, Kategorisierung, Trends, Auffälligkeiten. Kein Server, kein Login.",
+  "lang": "de",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F5F7FA",
+  "theme_color": "#4D9FFF",
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "share_target": {
+    "action": "./share-target",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": {
+      "files": [
+        { "name": "file", "accept": ["text/csv", ".csv", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", ".xlsx"] }
+      ]
+    }
+  }
+}
