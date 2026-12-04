@@ -246,6 +246,7 @@
   async function importFile(file) {
     if (!file) return;
     const name = file.name.toLowerCase();
+    if (name.endsWith('.pdf')) { await importReceiptPDF(file); return; }
     let rows;
     try {
       if (name.endsWith('.xlsx') || name.endsWith('.xlsm')) {
@@ -263,6 +264,23 @@
     } catch (e) {
       console.error(e);
       toast('Import fehlgeschlagen: ' + e.message);
+    }
+  }
+
+  async function importReceiptPDF(file) {
+    try {
+      const buf = await file.arrayBuffer();
+      const text = await window.BenkingPDF.extractText(buf);
+      const r = window.BenkingReceipt.parseReceipt(text);
+      if (!r) { toast('Kein Kassenbon erkannt (kein Datum/Gesamtbetrag gefunden)'); return; }
+      const auto = C.categorize(r.description, state.rules);
+      if (auto !== 'Sonstiges') r.category = auto;
+      await DB.addTransactions([r]);
+      await reload();
+      toast(`Kassenbon importiert: ${r.description} · ${C.formatEUR(-r.amount)} · ${r.category}`);
+    } catch (e) {
+      console.error(e);
+      toast('PDF konnte nicht gelesen werden: ' + e.message);
     }
   }
 

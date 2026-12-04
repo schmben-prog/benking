@@ -18,3 +18,5 @@ jobs:
         run: for f in js/*.js sw.js; do node --check "$f"; done
       - name: Core-Tests
         run: node test/core.test.js
+      - name: Receipt-Tests (PDF-Kassenbons)
+        run: node test/receipt.test.js

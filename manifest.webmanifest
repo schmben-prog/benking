@@ -17,7 +17,7 @@
     "enctype": "multipart/form-data",
     "params": {
       "files": [
-        { "name": "file", "accept": ["text/csv", ".csv", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", ".xlsx"] }
+        { "name": "file", "accept": ["text/csv", ".csv", "application/pdf", ".pdf", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", ".xlsx"] }
       ]
     }
   }

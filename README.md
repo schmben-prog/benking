@@ -19,6 +19,9 @@ python3 -m http.server 8000
 - **Import**: CSV (Semikolon/Komma-Dezimal, Soll/Haben-Spalten, automatische
   Spaltenerkennung) und .xlsx (eingebauter Offline-Parser, inkl. Excel-Serien⭐daten)
   per Datei-Picker oder OS-Share-Sheet (Manifest `share_target`).
+- **Kassenbons**: Digitale Bons (PDF) aus der dm- oder REWE-App per Share-Sheet an
+  benking senden — rein lokaler PDF-Textextraktor (`js/pdf.js`), Erkennung von
+  Datum, Gesamtbetrag und Händler (`js/receipt.js`).
 - **Speicherung**: IndexedDB, nur lokal.
 - **Kategorisierung**: Mustererkennung im Verwendungszweck (7 Kategorien) +
   nachlernende Regeln (manuelle Umkategorisierung wird gespeichert).
@@ -44,7 +47,8 @@ mit der Betragshöhe. UI-Sprache Deutsch.
 ## Tests
 
 ```bash
-node test/core.test.js   # CSV/XLSX-Parsing, Kategorisierung, Anomalien, Dummy-Daten
+node test/core.test.js      # CSV/XLSX-Parsing, Kategorisierung, Anomalien, Dummy-Daten
+node test/receipt.test.js   # PDF-Kassenbon-Extraktion (dm/REWE-Beispiele)
 ```
 
 ## Struktur
@@ -54,6 +58,8 @@ index.html          App-Shell, 5 Views, Lock-Screen, Modal
 css/style.css       komplettes Design-System
 js/core.js          reine Kernlogik (CSV, Kategorisierung, Analyse, Dummy-Daten)
 js/xlsx.js          minimaler Offline-XLSX-Reader (DecompressionStream)
+js/pdf.js           minimaler Offline-PDF-Textextraktor (FlateDecode, WinAnsi/ToUnicode)
+js/receipt.js       Kassenbon-Parsing (dm, REWE, …)
 js/db.js            IndexedDB-Wrapper
 js/charts.js        SVG-Charts ohne Abhängigkeiten
 js/lock.js          PIN + WebAuthn

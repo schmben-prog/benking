@@ -119,7 +119,7 @@
       <div class="card">
         <div class="card-title">Daten</div>
         <button class="btn" id="btn-import">CSV / Excel importieren</button>
-        <input type="file" id="file-input" accept=".csv,.xlsx,.xls,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" class="hidden">
+        <input type="file" id="file-input" accept=".csv,.xlsx,.xls,.pdf,text/csv,application/pdf,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" class="hidden">
         <button class="btn" id="btn-export-csv">Backup als CSV exportieren</button>
         <button class="btn" id="btn-export-json">Backup als JSON exportieren</button>
         <button class="btn btn-secondary" id="btn-dummy">Dummy-Daten laden (12 Monate)</button>
@@ -172,6 +172,8 @@
 
 <script src="js/core.js"></script>
 <script src="js/xlsx.js"></script>
+<script src="js/pdf.js"></script>
+<script src="js/receipt.js"></script>
 <script src="js/db.js"></script>
 <script src="js/charts.js"></script>
 <script src="js/lock.js"></script>
