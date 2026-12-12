@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1f2a44">
+  <title>Kopfschmerz-Tagebuch</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Kopfschmerz-Tagebuch</h1>
+  </header>
+
+  <main>
+    <!-- Kalender -->
+    <section id="view-calendar" class="view active">
+      <div class="month-nav">
+        <button class="icon-btn" id="prev-month" aria-label="Vorheriger Monat">‹</button>
+        <h2 id="month-label"></h2>
+        <button class="icon-btn" id="next-month" aria-label="Nächster Monat">›</button>
+      </div>
+      <div class="weekdays">
+        <span>Mo</span><span>Di</span><span>Mi</span><span>Do</span><span>Fr</span><span>Sa</span><span>So</span>
+      </div>
+      <div id="calendar" class="calendar"></div>
+      <div id="legend" class="legend"></div>
+      <div id="month-summary" class="card summary"></div>
+      <button class="primary wide" id="today-btn">Heute eintragen</button>
+    </section>
+
+    <!-- Statistik -->
+    <section id="view-stats" class="view">
+      <div class="month-nav">
+        <button class="icon-btn" id="stats-prev" aria-label="Vorheriger Monat">‹</button>
+        <h2 id="stats-label"></h2>
+        <button class="icon-btn" id="stats-next" aria-label="Nächster Monat">›</button>
+      </div>
+      <div id="stats-content"></div>
+      <h3>Verlauf (12 Monate)</h3>
+      <div class="table-wrap"><table id="history-table"></table></div>
+      <button class="secondary wide" id="print-btn">Bericht für Arzt/Ärztin drucken</button>
+    </section>
+
+    <!-- Einstellungen -->
+    <section id="view-settings" class="view">
+      <div class="card">
+        <h3>Meine Medikamente</h3>
+        <p class="hint">Die Kategorie wird für die Warnung vor Medikamenten-Übergebrauch genutzt.</p>
+        <ul id="med-list" class="med-list"></ul>
+        <form id="med-form" class="row-form">
+          <input id="med-name" placeholder="Name, z. B. Sumatriptan 50 mg" required>
+          <select id="med-cat"></select>
+          <button class="primary" type="submit">+</button>
+        </form>
+      </div>
+      <div class="card">
+        <h3>Daten</h3>
+        <p class="hint">Alle Daten bleiben ausschließlich auf diesem Gerät gespeichert.</p>
+        <div class="btn-col">
+          <button class="secondary" id="export-json">Backup exportieren (JSON)</button>
+          <label class="secondary file-btn">Backup importieren
+            <input type="file" id="import-json" accept="application/json" hidden>
+          </label>
+          <button class="secondary" id="export-csv">Tabelle exportieren (CSV)</button>
+          <button class="danger" id="wipe">Alle Daten löschen</button>
+        </div>
+      </div>
+      <p class="hint center">Kein Medizinprodukt. Ersetzt keine ärztliche Beratung.</p>
+    </section>
+  </main>
+
+  <nav class="tabbar">
+    <button data-view="calendar" class="active">📅<span>Kalender</span></button>
+    <button data-view="stats">📊<span>Statistik</span></button>
+    <button data-view="settings">⚙️<span>Einstellungen</span></button>
+  </nav>
+
+  <!-- Tageseintrag -->
+  <dialog id="day-dialog">
+    <form method="dialog" id="day-form">
+      <div class="sheet-head">
+        <button type="button" class="link" id="day-cancel">Abbrechen</button>
+        <h2 id="day-title"></h2>
+        <button type="submit" class="link strong" id="day-save">Speichern</button>
+      </div>
+      <div class="sheet-body" id="day-body"></div>
+      <div class="sheet-foot">
+        <button type="button" class="danger small" id="day-delete">Eintrag löschen</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="print-area"></div>
+
+  <script src="options.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
