@@ -67,7 +67,7 @@ function pointsFor(entry) {
   for (const [group, colors] of Object.entries(DOT_STYLE.POINTS)) {
     const v = entry[FIELD_OF[group] || group];
     const ids = Array.isArray(v) ? v : v == null ? [] : [v];
-    for (const id of ids) if (colors[id]) pts.push({ color: colors[id], label: optLabel(group, id) });
+    for (const id of ids) if (colors[id]) pts.push({ color: colors[id], label: optLabel(group, id), square: DOT_STYLE.squareGroups.includes(group) });
   }
   return pts.slice(0, DOT_STYLE.maxPoints);
 }
@@ -95,7 +95,7 @@ function buildDot({ fill, ring, ringSegs = [], points = [], small, thin }) {
   if (points.length) {
     inner.classList.add(points.length > 9 ? 'p16' : points.length > 4 ? 'p9' : 'p4');
     points.forEach((p) => {
-      const m = el('span', { class: 'pt', title: p.label });
+      const m = el('span', { class: 'pt' + (p.square ? ' sq' : ''), title: p.label });
       m.style.background = p.color;
       inner.append(m);
     });
@@ -143,7 +143,7 @@ function renderLegend() {
   const row = (title, items) => el('div', { class: 'legend-row' },
     el('span', { class: 'legend-title' }, title), ...items);
   const item = (dot, label) => el('span', { class: 'legend-item' }, dot, label);
-  const pt = (color) => { const s = el('span', { class: 'pt solo' }); s.style.background = color; return s; };
+  const pt = (color, sq) => { const s = el('span', { class: 'pt solo' + (sq ? ' sq' : '') }); s.style.background = color; return s; };
 
   lg.append(row('Tag', [
     item(buildDot({ fill: '#fff', ring: DOT_STYLE.undocumented.ring, small: true, thin: true }), DOT_STYLE.undocumented.label),
@@ -160,7 +160,7 @@ function renderLegend() {
     for (const [id, c] of entries) {
       if (seen.has(c)) continue; // gleiche Farbe nur einmal zeigen
       seen.add(c);
-      items.push(item(pt(c), optLabel(group, isNaN(id) ? id : Number(id))));
+      items.push(item(pt(c, DOT_STYLE.squareGroups.includes(group)), optLabel(group, isNaN(id) ? id : Number(id))));
     }
     lg.append(row(GROUP_TITLES[group] || group, items));
   }

@@ -41,7 +41,9 @@ h3 { margin: 18px 4px 8px; font-size: 1rem; }
 .dot-inner.p9 .pt { width: 6px; height: 6px; }
 .dot-inner.p16 { gap: 1.5px; padding: 2px; }
 .dot-inner.p16 .pt { width: 4.5px; height: 4.5px; box-shadow: none; }
+.pt.sq { border-radius: 1.5px; }
 .pt.solo { width: 12px; height: 12px; display: inline-block; flex: none; box-shadow: none; }
+.pt.solo.sq { border-radius: 2px; }
 .dot.thin { padding: 1.5px; }
 .dot.small { width: 18px; height: 18px; padding: 2.5px; }
 .dot.small.thin { padding: 1.5px; }

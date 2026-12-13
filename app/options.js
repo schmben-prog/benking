@@ -121,6 +121,7 @@ const DOT_STYLE = {
   free:         { fill: '#5cb85c', label: 'kopfschmerzfrei' },
   headache:     { fill: '#eef0ff', label: 'Kopfschmerztag' },
   maxPoints: 16,
+  squareGroups: ['triggers'],   // diese Gruppen als Quadrate statt Punkte
 
   // Kleine Punkte im Tages-Punkt
   POINTS: {
@@ -145,12 +146,12 @@ const DOT_STYLE = {
     symptoms: {
       uebelkeit: '#94d82d',
       erbrechen: '#5c940d',
-      licht: '#ffe066',          // VORLÄUFIG
-      laerm: '#ffa94d',          // VORLÄUFIG
-      geruch: '#d8f5a2',         // VORLÄUFIG
-      bewegung: '#ff8787',       // VORLÄUFIG
-      konzentration: '#b197fc',  // VORLÄUFIG
-      muedigkeit: '#ced4da',     // VORLÄUFIG
+      licht: '#ffe066',          // gelb wie Licht
+      laerm: '#ff922b',          // orange
+      geruch: '#c0eb75',         // hellgrün
+      bewegung: '#ff6b6b',       // koralle
+      konzentration: '#99e9f2',  // hellcyan
+      muedigkeit: '#a68a64',     // taupe
     },
     wellbeing: {
       prophylaxe: '#15aabf',
@@ -159,19 +160,19 @@ const DOT_STYLE = {
       arbeit_ausfall: '#495057',
       arzt: '#c92a2a',
     },
-    triggers: {                  // alle VORLÄUFIG
-      stress: '#c2255c',
-      entspannung: '#f06595',
-      schlaf_wenig: '#364fc7',
-      schlaf_viel: '#748ffc',
-      rhythmus: '#91a7ff',
-      wetter: '#66d9e8',
-      alkohol: '#862e9c',
-      koffein: '#7f5539',
-      mahlzeit: '#e67700',
-      trinken: '#4dabf7',
-      lebensmittel: '#a9e34b',
-      sport: '#2b8a3e',
+    triggers: {                  // werden als kleine Quadrate gezeigt
+      stress: '#a61e4d',         // weinrot
+      entspannung: '#faa2c1',    // rosé
+      schlaf_wenig: '#1c2a6b',   // nachtblau
+      schlaf_viel: '#6f7fd6',    // taubenblau
+      rhythmus: '#9aa5ce',       // graublau
+      wetter: '#3bc9db',         // himmelcyan
+      alkohol: '#862e9c',        // weinviolett
+      koffein: '#6f4518',        // kaffeebraun
+      mahlzeit: '#e67700',       // dunkelorange
+      trinken: '#4dabf7',        // wasserblau
+      lebensmittel: '#82c91e',   // grasgrün
+      sport: '#2b8a3e',          // dunkelgrün
     },
   },
 
