@@ -107,18 +107,64 @@ const OPTIONS = {
 
 /*
  * Darstellung der Tages-Punkte im Kalender.
- * VORLÄUFIG: neutrale Graustufen – Farben und Logik werden noch festgelegt.
+ *
+ *  - Füllung:  grün = kopfschmerzfrei, hell = Kopfschmerztag
+ *  - Im Punkt: kleine Farbpunkte – je ein Punkt pro angehakter Antwort,
+ *              die in POINTS eine Farbe hat (Reihenfolge = Reihenfolge hier)
+ *  - Ring:     farbige Ring-Segmente für Zusatzinfos (RING)
+ *
+ * Farben ändern / Punkte hinzufügen: einfach die Einträge unten anpassen.
+ * Gruppen-Namen entsprechen den Schlüsseln in OPTIONS.
  */
 const DOT_STYLE = {
   undocumented: { fill: 'transparent', ring: '#c7ccd6', label: 'nicht eingetragen' },
-  free:         { fill: '#e3e6ec', ring: '#e3e6ec', label: 'kopfschmerzfrei' },
-  intensity: {
-    1: { fill: '#b8bfcc', label: 'leicht' },
-    2: { fill: '#8a93a6', label: 'mittel' },
-    3: { fill: '#5b6479', label: 'stark' },
-    4: { fill: '#2e3547', label: 'sehr stark' },
+  free:         { fill: '#5cb85c', label: 'kopfschmerzfrei' },
+  headache:     { fill: '#eef0ff', label: 'Kopfschmerztag' },
+  maxPoints: 9,
+
+  // Kleine Punkte im Tages-Punkt
+  POINTS: {
+    intensity: {             // Stärke: Blau → Lila
+      1: '#8ec5ff',
+      2: '#3b7ddd',
+      3: '#7a4fd6',
+      4: '#4a1d8c',
+    },
+    headacheType: {
+      migraene: '#e64980',
+      migraene_aura: '#e64980',
+      spannung: '#20c997',
+      cluster: '#f76707',
+      andere: '#868e96',
+      unklar: '#adb5bd',
+    },
+    impairment: {
+      2: '#fab005',          // deutlich
+      3: '#e8590c',          // bettlägerig
+    },
+    symptoms: {
+      uebelkeit: '#94d82d',
+      erbrechen: '#5c940d',
+    },
+    wellbeing: {
+      prophylaxe: '#15aabf',
+      entspannung_uebung: '#63e6be',
+      ausdauersport: '#0ca678',
+      arbeit_ausfall: '#495057',
+      arzt: '#c92a2a',
+    },
+    triggers: {},            // z. B. stress: '#ff8787'
   },
-  medicationMarker: '#2e3547',
+
+  // Ring-Segmente um den Tages-Punkt
+  RING: [
+    { id: 'meds', label: 'Akutmedikament', color: '#f03e3e',
+      test: (e) => (e.meds || []).length > 0 },
+    { id: 'aura', label: 'Aura', color: '#ffd43b',
+      test: (e) => e.type === 'migraene_aura' || (e.symptoms || []).some((s) => s.startsWith('aura')) },
+    { id: 'menstruation', label: 'Menstruation', color: '#f783ac',
+      test: (e) => (e.wellbeing || []).includes('menstruation') },
+  ],
 };
 
 function optLabel(group, id) {

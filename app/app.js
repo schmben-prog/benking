@@ -60,20 +60,57 @@ const uid = () => Math.random().toString(36).slice(2, 10);
 const medById = (id) => data.meds.find((m) => m.id === id) || (data.archivedMeds || []).find((m) => m.id === id);
 
 /* ---------- Kalender ---------- */
-function dotFor(entry) {
-  const dot = el('span', { class: 'dot' });
-  let style;
-  if (!entry) style = DOT_STYLE.undocumented;
-  else if (!entry.headache) style = DOT_STYLE.free;
-  else style = DOT_STYLE.intensity[entry.intensity] || DOT_STYLE.intensity[1];
-  dot.style.background = style.fill;
-  dot.style.borderColor = style.ring || style.fill;
-  if (entry && entry.meds && entry.meds.length) {
-    const mk = el('span', { class: 'med-marker' });
-    mk.style.background = DOT_STYLE.medicationMarker;
-    dot.append(mk);
+const FIELD_OF = { headacheType: 'type' };
+
+function pointsFor(entry) {
+  const pts = [];
+  for (const [group, colors] of Object.entries(DOT_STYLE.POINTS)) {
+    const v = entry[FIELD_OF[group] || group];
+    const ids = Array.isArray(v) ? v : v == null ? [] : [v];
+    for (const id of ids) if (colors[id]) pts.push({ color: colors[id], label: optLabel(group, id) });
   }
-  return dot;
+  return pts.slice(0, DOT_STYLE.maxPoints);
+}
+
+function ringFor(entry) {
+  return DOT_STYLE.RING.filter((r) => r.test(entry));
+}
+
+function ringGradient(segs) {
+  const n = segs.length, gap = n > 1 ? 4 : 0, step = 360 / n, parts = [];
+  segs.forEach((r, i) => {
+    const a = i * step, b = (i + 1) * step - gap;
+    parts.push(`${r.color} ${a}deg ${b}deg`);
+    if (gap) parts.push(`transparent ${b}deg ${(i + 1) * step}deg`);
+  });
+  return `conic-gradient(${parts.join(', ')})`;
+}
+
+function buildDot({ fill, ring, ringSegs = [], points = [], small, thin }) {
+  const outer = el('span', { class: 'dot' + (small ? ' small' : '') + (thin ? ' thin' : '') });
+  if (ringSegs.length) outer.style.background = ringGradient(ringSegs);
+  else if (ring) outer.style.background = ring;
+  const inner = el('span', { class: 'dot-inner' + (ringSegs.length || ring ? '' : ' no-ring') });
+  inner.style.background = fill;
+  if (points.length) {
+    inner.classList.add(points.length > 4 ? 'p9' : 'p4');
+    points.forEach((p) => {
+      const m = el('span', { class: 'pt', title: p.label });
+      m.style.background = p.color;
+      inner.append(m);
+    });
+  }
+  outer.append(inner);
+  return outer;
+}
+
+function dotFor(entry) {
+  if (!entry) return buildDot({ fill: '#fff', ring: DOT_STYLE.undocumented.ring, thin: true });
+  return buildDot({
+    fill: entry.headache ? DOT_STYLE.headache.fill : DOT_STYLE.free.fill,
+    ringSegs: ringFor(entry),
+    points: pointsFor(entry),
+  });
 }
 
 function renderCalendar() {
@@ -103,20 +140,33 @@ function renderCalendar() {
 function renderLegend() {
   const lg = $('#legend');
   lg.innerHTML = '';
-  const item = (fill, ring, label, marker) => {
-    const d = el('span', { class: 'dot small' });
-    d.style.background = fill; d.style.borderColor = ring || fill;
-    if (marker) { const m = el('span', { class: 'med-marker' }); m.style.background = DOT_STYLE.medicationMarker; d.append(m); }
-    return el('span', { class: 'legend-item' }, d, label);
-  };
-  lg.append(item(DOT_STYLE.undocumented.fill, DOT_STYLE.undocumented.ring, DOT_STYLE.undocumented.label));
-  lg.append(item(DOT_STYLE.free.fill, DOT_STYLE.free.ring, DOT_STYLE.free.label));
-  for (const k of Object.keys(DOT_STYLE.intensity)) {
-    const s = DOT_STYLE.intensity[k];
-    lg.append(item(s.fill, null, s.label));
+  const row = (title, items) => el('div', { class: 'legend-row' },
+    el('span', { class: 'legend-title' }, title), ...items);
+  const item = (dot, label) => el('span', { class: 'legend-item' }, dot, label);
+  const pt = (color) => { const s = el('span', { class: 'pt solo' }); s.style.background = color; return s; };
+
+  lg.append(row('Tag', [
+    item(buildDot({ fill: '#fff', ring: DOT_STYLE.undocumented.ring, small: true, thin: true }), DOT_STYLE.undocumented.label),
+    item(buildDot({ fill: DOT_STYLE.free.fill, small: true }), DOT_STYLE.free.label),
+    item(buildDot({ fill: DOT_STYLE.headache.fill, ring: '#c7ccd6', small: true }), DOT_STYLE.headache.label),
+  ]));
+  lg.append(row('Ring', DOT_STYLE.RING.map((r) =>
+    item(buildDot({ fill: '#fff', ringSegs: [r], small: true }), r.label))));
+  for (const [group, colors] of Object.entries(DOT_STYLE.POINTS)) {
+    const entries = Object.entries(colors);
+    if (!entries.length) continue;
+    const seen = new Set();
+    const items = [];
+    for (const [id, c] of entries) {
+      if (seen.has(c)) continue; // gleiche Farbe nur einmal zeigen
+      seen.add(c);
+      items.push(item(pt(c), optLabel(group, isNaN(id) ? id : Number(id))));
+    }
+    lg.append(row(GROUP_TITLES[group] || group, items));
   }
-  lg.append(item('transparent', '#c7ccd6', 'Medikament', true));
 }
+const GROUP_TITLES = { intensity: 'Stärke', headacheType: 'Art', impairment: 'Beeinträchtigung',
+  symptoms: 'Symptome', wellbeing: 'Sonstiges', triggers: 'Auslöser' };
 
 function renderMonthSummary() {
   const s = monthStats(calY, calM);
