@@ -93,7 +93,7 @@ function buildDot({ fill, ring, ringSegs = [], points = [], small, thin }) {
   const inner = el('span', { class: 'dot-inner' + (ringSegs.length || ring ? '' : ' no-ring') });
   inner.style.background = fill;
   if (points.length) {
-    inner.classList.add(points.length > 4 ? 'p9' : 'p4');
+    inner.classList.add(points.length > 9 ? 'p16' : points.length > 4 ? 'p9' : 'p4');
     points.forEach((p) => {
       const m = el('span', { class: 'pt', title: p.label });
       m.style.background = p.color;

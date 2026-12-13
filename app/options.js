@@ -120,7 +120,7 @@ const DOT_STYLE = {
   undocumented: { fill: 'transparent', ring: '#c7ccd6', label: 'nicht eingetragen' },
   free:         { fill: '#5cb85c', label: 'kopfschmerzfrei' },
   headache:     { fill: '#eef0ff', label: 'Kopfschmerztag' },
-  maxPoints: 9,
+  maxPoints: 16,
 
   // Kleine Punkte im Tages-Punkt
   POINTS: {
@@ -145,6 +145,12 @@ const DOT_STYLE = {
     symptoms: {
       uebelkeit: '#94d82d',
       erbrechen: '#5c940d',
+      licht: '#ffe066',          // VORLÄUFIG
+      laerm: '#ffa94d',          // VORLÄUFIG
+      geruch: '#d8f5a2',         // VORLÄUFIG
+      bewegung: '#ff8787',       // VORLÄUFIG
+      konzentration: '#b197fc',  // VORLÄUFIG
+      muedigkeit: '#ced4da',     // VORLÄUFIG
     },
     wellbeing: {
       prophylaxe: '#15aabf',
@@ -153,7 +159,20 @@ const DOT_STYLE = {
       arbeit_ausfall: '#495057',
       arzt: '#c92a2a',
     },
-    triggers: {},            // z. B. stress: '#ff8787'
+    triggers: {                  // alle VORLÄUFIG
+      stress: '#c2255c',
+      entspannung: '#f06595',
+      schlaf_wenig: '#364fc7',
+      schlaf_viel: '#748ffc',
+      rhythmus: '#91a7ff',
+      wetter: '#66d9e8',
+      alkohol: '#862e9c',
+      koffein: '#7f5539',
+      mahlzeit: '#e67700',
+      trinken: '#4dabf7',
+      lebensmittel: '#a9e34b',
+      sport: '#2b8a3e',
+    },
   },
 
   // Ring-Segmente um den Tages-Punkt
